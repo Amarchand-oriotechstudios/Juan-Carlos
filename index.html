@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- TODO: confirm final wording -->
+  <title>Juan Carlos — Website Designer & Developer | Portfolio</title>
+  <!-- TODO: confirm final meta description (150–160 characters) -->
+  <meta name="description" content="Portfolio of Juan Carlos, a website designer and developer crafting clean, responsive and accessible websites. View selected projects and get in touch.">
+
+  <!-- Canonical: intentionally omitted until the final production URL is provided. -->
+  <!-- Structured data (JSON-LD Person): intentionally omitted until verified
+       identity facts exist — never invent name/role/links for schema. -->
+  <!-- robots.txt / sitemap.xml: to be created with the real deployment domain. -->
+
+  <!-- Open Graph — DUMMY values, TODO: confirm before release -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juan Carlos — Website Designer & Developer | Portfolio">
+  <meta property="og:description" content="Portfolio of Juan Carlos, a website designer and developer crafting clean, responsive and accessible websites.">
+  <!-- TODO: replace dummy OG image with final artwork + absolute production URL -->
+  <meta property="og:image" content="assets/images/og-image-dummy.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon (placeholder monogram — TODO: replace with final artwork) -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <!-- Google Fonts: Fraunces (headings) + Inter (body/UI) — degrades to Georgia/system-ui offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 (jsDelivr CDN) — see README.md for version/source documentation -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons 1.11.3 (CDN) — used only for social/contact/form icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Project styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <!-- Scripts: all deferred; execution order is preserved (bootstrap → modules → main) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/portfolio.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== Header / Navbar ===================== -->
+  <header id="top">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Primary">
+      <div class="container site-container">
+        <a class="navbar-brand site-nav__brand" href="#top" aria-label="Juan Carlos — back to top">JC</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#primaryNav"
+                aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="primaryNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <!-- Optional: remove if Services section is omitted (see docs/sitemap-and-content-plan.md §6) -->
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <!-- Optional: "Background" merges Experience + Education per approved sitemap §2 -->
+            <li class="nav-item"><a class="nav-link" href="#experience">Background</a></li>
+            <!-- Testimonials omitted: no approved testimonials exist yet.
+                 If genuine approved quotes become available, re-add the section
+                 and this link together. -->
+            <li class="nav-item"><a class="nav-link site-nav__cta" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== 1. Hero ===================== -->
+    <section id="home" class="section hero" aria-labelledby="home-heading">
+      <div class="container site-container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="section-index">Juan Carlos — Portfolio</p>
+            <h1 id="home-heading" class="hero__name">Juan Carlos</h1>
+            <!-- TODO: confirm final title wording -->
+            <p class="hero__role">Website Designer &amp; Developer</p>
+            <!-- TODO: confirm final value proposition -->
+            <p class="hero__intro">I design and build clean, responsive and accessible websites — from the first sketch to the final line of code.</p>
+            <div class="hero__actions">
+              <a class="btn-jc btn-jc--primary" href="#projects">View my work</a>
+              <a class="btn-jc btn-jc--secondary" href="#contact">Get in touch</a>
+            </div>
+            <a class="hero__scroll" href="#about">Scroll to explore <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+          </div>
+          <div class="col-lg-5">
+            <!-- DEMO photo (stock) — TODO: replace with a real photo of Juan Carlos -->
+            <figure class="hero__portrait">
+              <img src="assets/images/profile/portrait-demo.jpg"
+                   alt="Demo stock portrait — replace with a real photo of Juan Carlos before release"
+                   width="800" height="1000" fetchpriority="high" decoding="async">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. About ===================== -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container site-container">
+        <p class="section-index">01 — About</p>
+        <h2 id="about-heading">About me</h2>
+
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <!-- TODO: replace with real biography (confirmed facts only) -->
+            <p>I'm Juan Carlos, a website designer and developer. I enjoy the full journey of a website — shaping the layout and visual style, then bringing it to life with clean, semantic code.</p>
+            <p>My approach is simple: understand the goal, design with intention, build with structure, and test on real screen sizes until every detail feels right.</p>
+          </div>
+          <div class="col-lg-5">
+            <!-- DUMMY facts — TODO: replace values with verified info or delete rows -->
+            <dl class="facts-list">
+              <div class="facts-list__item">
+                <dt><i class="bi bi-geo-alt" aria-hidden="true"></i> Location</dt>
+                <dd>Sample City, Country</dd>
+              </div>
+              <div class="facts-list__item">
+                <dt><i class="bi bi-translate" aria-hidden="true"></i> Languages</dt>
+                <dd>Spanish, English</dd>
+              </div>
+              <div class="facts-list__item">
+                <dt><i class="bi bi-briefcase" aria-hidden="true"></i> Experience</dt>
+                <dd>Website design &amp; development</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. Skills ===================== -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container site-container">
+        <p class="section-index">02 — Skills</p>
+        <h2 id="skills-heading">Skills</h2>
+        <!-- DUMMY intro — TODO: replace or delete -->
+        <p class="section-intro">The tools and practices I work with every day.</p>
+
+        <!-- DUMMY skills — TODO: replace with verified capabilities.
+             No proficiency levels, bars or percentages (not verifiable). -->
+        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+          <div class="col">
+            <div class="card-jc">
+              <h3 class="card-jc__title">Design</h3>
+              <ul class="tag-list" aria-label="Design skills">
+                <li class="tag">UI design</li>
+                <li class="tag">Figma</li>
+                <li class="tag">Typography</li>
+                <li class="tag">Color &amp; layout</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-jc">
+              <h3 class="card-jc__title">Development</h3>
+              <ul class="tag-list" aria-label="Development skills">
+                <li class="tag">HTML5</li>
+                <li class="tag">CSS3</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">Bootstrap</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-jc">
+              <h3 class="card-jc__title">Practices</h3>
+              <ul class="tag-list" aria-label="Practices skills">
+                <li class="tag">Responsive design</li>
+                <li class="tag">Accessibility</li>
+                <li class="tag">Performance</li>
+                <li class="tag">SEO basics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Projects ===================== -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container site-container">
+        <p class="section-index">03 — Projects</p>
+        <h2 id="projects-heading">Projects</h2>
+        <!-- DUMMY intro — TODO: replace -->
+        <p class="section-intro">A selection of work I'm proud of.</p>
+
+        <!--
+          DUMMY PROJECTS — sample records only, none of these are real.
+          Replace every field with supplied facts (title · category · summary ·
+          role · tools · real screenshot · optional public URL) before release.
+
+          Filters: intentionally NOT enabled with only 3 cards. Once there are
+          ≥4 real projects, add a filter row of buttons with data-filter="all|<cat>"
+          above the grid — assets/js/portfolio.js activates them automatically.
+        -->
+        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+
+          <!-- Project 1 (DUMMY) -->
+          <div class="col">
+            <article class="project-card" data-category="web">
+              <div class="project-card__media">
+                <img src="assets/images/projects/project-1-demo.jpg"
+                     alt="Demo stock photo of a website on a laptop — replace with a real project screenshot"
+                     width="1200" height="800" loading="lazy" decoding="async">
+              </div>
+              <div class="project-card__body">
+                <span class="tag">Web</span>
+                <h3 class="project-card__title">Sample Project One</h3>
+                <p class="project-card__summary">A responsive marketing site rebuild that improved readability and mobile usability.</p>
+                <p class="project-card__role">Role: Solo frontend developer</p>
+                <ul class="tag-list" aria-label="Tools and skills used">
+                  <li class="tag">HTML</li>
+                  <li class="tag">CSS</li>
+                  <li class="tag">JavaScript</li>
+                </ul>
+                <!-- Optional: add ONLY with a real public URL, e.g.
+                     <a class="project-card__link" href="https://...">View project →</a> -->
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 2 (DUMMY) -->
+          <div class="col">
+            <article class="project-card" data-category="ui">
+              <div class="project-card__media">
+                <img src="assets/images/projects/project-2-demo.jpg"
+                     alt="Demo stock photo of a design workspace — replace with a real project screenshot"
+                     width="1200" height="800" loading="lazy" decoding="async">
+              </div>
+              <div class="project-card__body">
+                <span class="tag">UI</span>
+                <h3 class="project-card__title">Sample Project Two</h3>
+                <p class="project-card__summary">A component-based landing page with a consistent design system and clean grid.</p>
+                <p class="project-card__role">Role: UI implementation</p>
+                <ul class="tag-list" aria-label="Tools and skills used">
+                  <li class="tag">Bootstrap</li>
+                  <li class="tag">Figma</li>
+                  <li class="tag">CSS</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 3 (DUMMY) -->
+          <div class="col">
+            <article class="project-card" data-category="web">
+              <div class="project-card__media">
+                <img src="assets/images/projects/project-3-demo.jpg"
+                     alt="Demo stock photo of website analytics on a screen — replace with a real project screenshot"
+                     width="1200" height="800" loading="lazy" decoding="async">
+              </div>
+              <div class="project-card__body">
+                <span class="tag">Web</span>
+                <h3 class="project-card__title">Sample Project Three</h3>
+                <p class="project-card__summary">A small business website focused on fast loading and clear contact paths.</p>
+                <p class="project-card__role">Role: Design &amp; development</p>
+                <ul class="tag-list" aria-label="Tools and skills used">
+                  <li class="tag">HTML</li>
+                  <li class="tag">JavaScript</li>
+                  <li class="tag">SEO</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. Services (optional) ===================== -->
+    <!-- ⚠️ DUMMY CONTENT — services are unconfirmed. Before release either:
+         (a) replace with genuine services Juan Carlos offers, or
+         (b) delete this section AND its nav link (see sitemap §6). -->
+    <section id="services" class="section" aria-labelledby="services-heading">
+      <div class="container site-container">
+        <p class="section-index">04 — Services</p>
+        <h2 id="services-heading">Services</h2>
+
+        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+          <div class="col">
+            <div class="card-jc">
+              <h3 class="card-jc__title">Website Design</h3>
+              <p class="card-jc__text">Custom layouts, typography and visual styles designed around your brand and your visitors.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-jc">
+              <h3 class="card-jc__title">Website Development</h3>
+              <p class="card-jc__text">Hand-coded, responsive websites built with semantic HTML, modern CSS and vanilla JavaScript.</p>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card-jc">
+              <h3 class="card-jc__title">Website Optimization</h3>
+              <p class="card-jc__text">Auditing and improving loading speed, accessibility and on-page SEO for existing websites.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="section-cta"><a class="btn-jc btn-jc--secondary" href="#contact">Discuss a project</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 6. Experience (optional) ===================== -->
+    <!-- ⚠️ DUMMY CONTENT — replace with verified roles/companies/dates,
+         or delete this section AND its nav link. -->
+    <section id="experience" class="section" aria-labelledby="experience-heading">
+      <div class="container site-container">
+        <p class="section-index">05 — Experience</p>
+        <h2 id="experience-heading">Experience</h2>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <p class="timeline__date">2023 — Present</p>
+            <h3 class="timeline__role">Frontend Developer</h3>
+            <p class="timeline__org">Sample Company A</p>
+            <p class="timeline__desc">Building and maintaining responsive marketing websites and UI components.</p>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">2021 — 2023</p>
+            <h3 class="timeline__role">Junior Web Developer</h3>
+            <p class="timeline__org">Sample Studio B</p>
+            <p class="timeline__desc">Implemented designs, fixed layout bugs and improved mobile usability.</p>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__date">2020 — 2021</p>
+            <h3 class="timeline__role">Web Development Intern</h3>
+            <p class="timeline__org">Sample Agency C</p>
+            <p class="timeline__desc">Supported the frontend team with HTML/CSS updates and content changes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 7. Education (optional; sub-block of "Background") ===================== -->
+    <!-- ⚠️ DUMMY CONTENT — replace with verified qualifications, or delete. -->
+    <section id="education" class="section" aria-labelledby="education-heading">
+      <div class="container site-container">
+        <p class="section-index">06 — Education</p>
+        <h2 id="education-heading">Education</h2>
+
+        <ul class="edu-list">
+          <li class="edu-list__item">
+            <h3 class="edu-list__title">B.Sc. in Computer Science</h3>
+            <p class="edu-list__meta">Sample University · 2020</p>
+          </li>
+          <li class="edu-list__item">
+            <h3 class="edu-list__title">Frontend Web Development Certification</h3>
+            <p class="edu-list__meta">Sample Learning Platform · 2021</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 8. Contact ===================== -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container site-container">
+        <p class="section-index">07 — Contact</p>
+        <h2 id="contact-heading">Contact</h2>
+        <!-- DUMMY intro — TODO: replace -->
+        <p class="section-intro">Have a project in mind? I'd love to hear about it.</p>
+
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <!-- DUMMY contact details — TODO: replace with verified public info -->
+            <ul class="contact-list">
+              <li class="contact-list__item">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <a href="mailto:juancarlos@example.com">juancarlos@example.com</a>
+              </li>
+              <li class="contact-list__item">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <span>Sample City, Country</span>
+              </li>
+            </ul>
+
+            <!-- DUMMY social links — TODO: replace example.com URLs with real
+                 profiles, or remove this list. Never ship placeholder hrefs. -->
+            <ul class="social-list">
+              <li><a class="social-list__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+              <li><a class="social-list__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+              <li><a class="social-list__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) profile"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-7">
+            <!-- FR-5: frontend-only validation. This form does NOT deliver
+                 messages until a separately approved form service/backend
+                 is integrated. No credentials may ever live in this JS. -->
+            <form id="contact-form" novalidate>
+              <div class="mb-3">
+                <label for="contact-name" class="form-label">Name <span aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
+                <input type="text" class="form-control" id="contact-name" name="name"
+                       required minlength="2" maxlength="80" autocomplete="name"
+                       aria-describedby="contact-name-error">
+                <p class="field-error" id="contact-name-error" hidden></p>
+              </div>
+
+              <div class="mb-3">
+                <label for="contact-email" class="form-label">Email <span aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
+                <input type="email" class="form-control" id="contact-email" name="email"
+                       required maxlength="120" autocomplete="email"
+                       aria-describedby="contact-email-error">
+                <p class="field-error" id="contact-email-error" hidden></p>
+              </div>
+
+              <div class="mb-3">
+                <label for="contact-subject" class="form-label">Subject <span class="form-label__optional">(optional)</span></label>
+                <input type="text" class="form-control" id="contact-subject" name="subject"
+                       maxlength="120" autocomplete="off">
+              </div>
+
+              <div class="mb-3">
+                <label for="contact-message" class="form-label">Message <span aria-hidden="true">*</span><span class="visually-hidden">(required)</span></label>
+                <textarea class="form-control" id="contact-message" name="message"
+                          rows="5" required minlength="10" maxlength="2000"
+                          aria-describedby="contact-message-error"></textarea>
+                <p class="field-error" id="contact-message-error" hidden></p>
+              </div>
+
+              <p class="form-note">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                This form is not connected to a delivery service yet, so messages
+                cannot be sent from here. Until an integration is approved, please
+                use the email address shown on this page.
+              </p>
+
+              <button type="submit" class="btn-jc btn-jc--primary">Send message</button>
+
+              <!-- Polite live region announces validation results / form state -->
+              <p id="contact-form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="site-footer">
+    <div class="container site-container">
+      <div class="site-footer__row">
+        <p class="site-footer__copy">© <span data-current-year>2026</span> Juan Carlos</p>
+
+        <nav aria-label="Footer">
+          <ul class="site-footer__nav">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- DUMMY social links — keep in sync with the Contact section;
+             replace example.com URLs with real profiles or remove. -->
+        <ul class="social-list">
+          <li><a class="social-list__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+          <li><a class="social-list__link" href="https://example.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+      <p class="site-footer__credit">Built with HTML, CSS &amp; Bootstrap 5</p>
+    </div>
+  </footer>
+
+</body>
+</html>
