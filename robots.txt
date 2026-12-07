@@ -1,0 +1,6 @@
+# robots.txt for Juan Carlos — Creative Digital Services
+# Replace the domain below with the real production domain before launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.juancarlos.studio/sitemap.xml

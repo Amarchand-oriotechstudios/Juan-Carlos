@@ -1,0 +1,9 @@
+{
+  "name": "juan-carlos-creative-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static HTML/CSS/JS website for Juan Carlos — Creative Digital Services",
+  "scripts": {
+    "dev": "node dev-server.js"
+  }
+}

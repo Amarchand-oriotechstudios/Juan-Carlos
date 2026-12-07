@@ -1,0 +1,269 @@
+/* Juan Carlos — site interactions (progressive enhancement, no dependencies) */
+(function () {
+  "use strict";
+
+  /* ---------- Header scroll state ---------- */
+  var header = document.querySelector(".site-header");
+  function onScroll() {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Footer year ---------- */
+  document.querySelectorAll("[data-year]").forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+
+  /* ---------- Mobile menu ---------- */
+  var menuToggle = document.querySelector(".menu-toggle");
+  var mobileNav = document.querySelector(".mobile-nav");
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener("click", function () {
+      var open = mobileNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    mobileNav.addEventListener("click", function (e) {
+      var link = e.target.closest("a");
+      if (link) {
+        mobileNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+
+  /* Mobile services submenu */
+  var mobileServicesBtn = document.querySelector("[data-mobile-services]");
+  var mobileSub = document.querySelector(".mobile-sub");
+  if (mobileServicesBtn && mobileSub) {
+    mobileServicesBtn.addEventListener("click", function () {
+      var open = mobileSub.classList.toggle("is-open");
+      mobileServicesBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
+  /* ---------- Desktop services dropdown ---------- */
+  var dropdown = document.querySelector(".dropdown");
+  var dropdownBtn = dropdown ? dropdown.querySelector(".nav-link") : null;
+  if (dropdown && dropdownBtn) {
+    dropdownBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = dropdown.classList.toggle("is-open");
+      dropdownBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove("is-open");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        dropdown.classList.remove("is-open");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
+  /* ---------- Portfolio filtering ---------- */
+  var filterBar = document.querySelector(".filter-bar");
+  var projectGrid = document.querySelector(".portfolio-grid");
+  if (filterBar && projectGrid) {
+    filterBar.addEventListener("click", function (e) {
+      var btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterBar.querySelectorAll(".filter-btn").forEach(function (b) {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
+      var cat = btn.getAttribute("data-filter");
+      projectGrid.querySelectorAll(".project-card").forEach(function (card) {
+        var show = cat === "all" || card.getAttribute("data-category") === cat;
+        card.classList.toggle("is-hidden", !show);
+      });
+    });
+  }
+
+  /* ---------- Portfolio modal ---------- */
+  var modalBackdrop = document.querySelector(".modal-backdrop");
+  var lastFocused = null;
+
+  function openModal(card) {
+    if (!modalBackdrop) return;
+    lastFocused = document.activeElement;
+    var d = card.dataset;
+    modalBackdrop.querySelector("[data-modal-img]").src = d.img;
+    modalBackdrop.querySelector("[data-modal-img]").alt = d.name;
+    modalBackdrop.querySelector("[data-modal-cat]").textContent = d.categoryLabel;
+    modalBackdrop.querySelector("[data-modal-title]").textContent = d.name;
+    modalBackdrop.querySelector("[data-modal-desc]").textContent = d.desc;
+    var svc = modalBackdrop.querySelector("[data-modal-service]");
+    svc.textContent = d.service;
+    svc.href = d.serviceUrl;
+    var highlights = modalBackdrop.querySelector("[data-modal-highlights]");
+    highlights.innerHTML = "";
+    (d.highlights || "").split("|").forEach(function (h) {
+      if (!h.trim()) return;
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      li.appendChild(document.createTextNode(h.trim()));
+      highlights.appendChild(li);
+    });
+    modalBackdrop.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    modalBackdrop.querySelector(".modal-close").focus();
+  }
+
+  function closeModal() {
+    if (!modalBackdrop) return;
+    modalBackdrop.classList.remove("is-open");
+    document.body.style.overflow = "";
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  if (modalBackdrop) {
+    document.querySelectorAll("[data-open-project]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        openModal(el.closest(".project-card"));
+      });
+    });
+    modalBackdrop.querySelector(".modal-close").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", function (e) {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) closeModal();
+    });
+  }
+
+  /* ---------- Contact form validation ---------- */
+  var form = document.querySelector("#enquiry-form");
+  if (form) {
+    var successPanel = document.querySelector("#form-success");
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var submitted = false;
+
+    function setError(input, message) {
+      var field = input.closest(".field");
+      if (!field) return;
+      field.classList.toggle("has-error", !!message);
+      var err = field.querySelector(".field-error");
+      if (err) err.textContent = message || "";
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+
+    function validate() {
+      var ok = true;
+      var name = form.elements.name;
+      var email = form.elements.email;
+      var details = form.elements.details;
+
+      if (!name.value.trim()) {
+        setError(name, "Please enter your full name.");
+        ok = false;
+      } else setError(name, "");
+
+      if (!email.value.trim()) {
+        setError(email, "Please enter your email address.");
+        ok = false;
+      } else if (!EMAIL_RE.test(email.value.trim())) {
+        setError(email, "Please enter a valid email address.");
+        ok = false;
+      } else setError(email, "");
+
+      if (!details.value.trim()) {
+        setError(details, "Please tell me a little about your project.");
+        ok = false;
+      } else setError(details, "");
+
+      return ok;
+    }
+
+    ["name", "email", "details"].forEach(function (n) {
+      var input = form.elements[n];
+      if (input)
+        input.addEventListener("input", function () {
+          setError(input, "");
+        });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (submitted) return; // prevent duplicate submissions
+      if (!validate()) return;
+      submitted = true;
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+
+      /* Integration point: POST the form values to an email service
+         (Formspree / EmailJS / custom API) here. No backend is connected
+         yet, so we show the local success state with a mailto fallback. */
+      var name = form.elements.name.value.trim();
+      var subject = encodeURIComponent(
+        "Project enquiry — " + (form.elements.service.value || "General")
+      );
+      var body = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Email: " + form.elements.email.value.trim() + "\n" +
+        "Service: " + (form.elements.service.value || "Not specified") + "\n" +
+        "Budget: " + (form.elements.budget.value || "Not specified") + "\n" +
+        "Timeline: " + (form.elements.timeline.value || "Not specified") + "\n\n" +
+        "Project details:\n" + form.elements.details.value.trim()
+      );
+      var mailto = "mailto:hello@juancarlos.studio?subject=" + subject + "&body=" + body;
+
+      setTimeout(function () {
+        form.hidden = true;
+        if (successPanel) {
+          successPanel.hidden = false;
+          successPanel.querySelector("[data-success-name]").textContent = name.split(" ")[0];
+          successPanel.querySelector("[data-success-mailto]").href = mailto;
+          successPanel.focus();
+        }
+      }, 500);
+    });
+
+    var resetBtn = document.querySelector("[data-form-reset]");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        submitted = false;
+        form.reset();
+        form.hidden = false;
+        var btn = form.querySelector('button[type="submit"]');
+        btn.disabled = false;
+        btn.innerHTML = 'Send Enquiry';
+        if (successPanel) successPanel.hidden = true;
+      });
+    }
+  }
+})();

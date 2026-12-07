@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace https://www.juancarlos.studio with the real production domain before launch. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.juancarlos.studio/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.juancarlos.studio/about/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.juancarlos.studio/services/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.juancarlos.studio/website-design-development/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.juancarlos.studio/mobile-app-development/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.juancarlos.studio/logo-brand-identity/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.juancarlos.studio/social-media-services/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.juancarlos.studio/video-editing-services/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.juancarlos.studio/portfolio/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.juancarlos.studio/contact/</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+</urlset>

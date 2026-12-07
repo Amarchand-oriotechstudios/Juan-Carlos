@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="#0f1a17"/>
+  <circle cx="340" cy="70" r="42" fill="#13352b"/>
+  <rect x="64" y="56" width="200" height="188" rx="12" fill="#16241f" stroke="#2a3c34" stroke-width="2"/>
+  <circle cx="124" cy="116" r="30" fill="#2dd4a7"/>
+  <text x="124" y="127" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#0a1210">j</text>
+  <circle cx="140" cy="102" r="3.5" fill="#f5b94a"/>
+  <rect x="170" y="100" width="70" height="12" rx="6" fill="#e9f2ee"/>
+  <rect x="170" y="120" width="48" height="8" rx="4" fill="#2a3c34"/>
+  <rect x="88" y="168" width="34" height="34" rx="8" fill="#e9f2ee"/>
+  <rect x="132" y="168" width="34" height="34" rx="8" fill="#2dd4a7"/>
+  <rect x="176" y="168" width="34" height="34" rx="8" fill="#13352b" stroke="#2a3c34" stroke-width="2"/>
+  <rect x="220" y="168" width="34" height="34" rx="8" fill="#f5b94a"/>
+  <rect x="88" y="216" width="120" height="8" rx="4" fill="#2a3c34"/>
+  <rect x="286" y="120" width="66" height="88" rx="10" fill="#e9f2ee"/>
+  <text x="319" y="172" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#0a1210" font-style="italic">Aa</text>
+  <rect x="300" y="186" width="38" height="5" rx="2.5" fill="#2dd4a7"/>
+  <path d="M310 250 l14 -22 l14 22 l-14 10 z" fill="#2dd4a7"/>
+  <circle cx="324" cy="244" r="3" fill="#0f1a17"/>
+</svg>
