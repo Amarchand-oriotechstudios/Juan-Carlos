@@ -91,6 +91,117 @@
     });
   }
 
+  /* ---------- Hero typed-word effect (homepage only) ---------- */
+  var typedEl = document.getElementById("typed-word");
+  if (typedEl) {
+    var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      var words = ["Stand Out", "Grow", "Get Noticed", "Shine Online"];
+      var wordIdx = 0, charIdx = words[0].length, deleting = false;
+      var tick = function () {
+        var word = words[wordIdx];
+        if (!deleting) {
+          charIdx++;
+          if (charIdx >= word.length) {
+            charIdx = word.length;
+            deleting = true;
+            setTimeout(tick, 2200); // hold full word
+            typedEl.textContent = word;
+            return;
+          }
+        } else {
+          charIdx--;
+          if (charIdx <= 0) {
+            charIdx = 0;
+            deleting = false;
+            wordIdx = (wordIdx + 1) % words.length;
+            setTimeout(tick, 500); // pause before typing next
+            typedEl.textContent = "";
+            return;
+          }
+        }
+        typedEl.textContent = words[wordIdx].slice(0, charIdx);
+        setTimeout(tick, deleting ? 45 : 85);
+      };
+      setTimeout(tick, 2600); // start after entrance animation settles
+    }
+  }
+
+  /* ---------- Hero particle network (homepage only) ---------- */
+  var particlesCanvas = document.getElementById("hero-particles");
+  if (particlesCanvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var ctx = particlesCanvas.getContext("2d");
+    var heroEl = particlesCanvas.closest(".hero");
+    var particles = [];
+    var LINK_DIST = 130;
+    var running = true;
+
+    function resizeParticles() {
+      var w = heroEl.clientWidth;
+      var h = heroEl.clientHeight;
+      particlesCanvas.width = w;
+      particlesCanvas.height = h;
+      var count = Math.min(90, Math.max(35, Math.floor((w * h) / 16000)));
+      particles = [];
+      for (var i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          r: Math.random() * 1.8 + 0.8
+        });
+      }
+    }
+
+    function drawParticles() {
+      if (!running) return;
+      var w = particlesCanvas.width;
+      var h = particlesCanvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(45, 212, 167, 0.28)";
+      ctx.fillStyle = "rgba(45, 212, 167, 0.75)";
+      ctx.lineWidth = 1;
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        for (var j = i + 1; j < particles.length; j++) {
+          var q = particles[j];
+          var dx = p.x - q.x;
+          var dy = p.y - q.y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DIST * LINK_DIST) {
+            ctx.globalAlpha = 1 - Math.sqrt(d2) / LINK_DIST;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(drawParticles);
+    }
+
+    resizeParticles();
+    window.addEventListener("resize", resizeParticles, { passive: true });
+    /* Pause when hero is off screen */
+    if ("IntersectionObserver" in window && heroEl) {
+      new IntersectionObserver(function (entries) {
+        var vis = entries[0].isIntersecting;
+        if (vis && !running) { running = true; requestAnimationFrame(drawParticles); }
+        if (!vis) running = false;
+      }).observe(heroEl);
+    }
+    requestAnimationFrame(drawParticles);
+  }
+
   /* ---------- Portfolio filtering ---------- */
   var filterBar = document.querySelector(".filter-bar");
   var projectGrid = document.querySelector(".portfolio-grid");
@@ -240,7 +351,7 @@
         "Timeline: " + (form.elements.timeline.value || "Not specified") + "\n\n" +
         "Project details:\n" + form.elements.details.value.trim()
       );
-      var mailto = "mailto:hello@juancarlos.studio?subject=" + subject + "&body=" + body;
+      var mailto = "mailto:iamjuancarlos.upwork@gmail.com?subject=" + subject + "&body=" + body;
 
       setTimeout(function () {
         form.hidden = true;

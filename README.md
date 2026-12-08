@@ -49,7 +49,7 @@ Or open the folder with any static server. No build step — deploy the folder a
 
 1. **Domain** `https://www.juancarlos.studio` — in every page's canonical/OG tags,
    plus `robots.txt` and `sitemap.xml`.
-2. **Email** `hello@juancarlos.studio` and the location/response-time text — in the
+2. **Email** `iamjuancarlos.upwork@gmail.com` and the location/response-time text — in the
    footer of every page and in `contact/index.html`.
 3. **About page** — paragraphs marked `[placeholder]` in `about/index.html` (written
    to make no unverifiable claims; replace with the real background).

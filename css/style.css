@@ -389,11 +389,19 @@ textarea {
   position: absolute;
   inset: 0;
   z-index: -2;
+  overflow: hidden;
 }
 .hero-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform-origin: center;
+  animation: kenBurns 28s ease-in-out infinite alternate;
+}
+@keyframes kenBurns {
+  0% { transform: scale(1.05) translate3d(0, 0, 0); }
+  50% { transform: scale(1.16) translate3d(-1.5%, 1%, 0); }
+  100% { transform: scale(1.08) translate3d(1%, -1%, 0); }
 }
 .hero::before {
   content: "";
@@ -1404,6 +1412,87 @@ textarea {
   font-size: 1.02rem;
 }
 
+/* ---------- Reviews ---------- */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px 26px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.review-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+.review-stars {
+  display: flex;
+  gap: 4px;
+  color: var(--amber);
+  margin-bottom: 18px;
+}
+.review-stars svg {
+  width: 18px;
+  height: 18px;
+}
+.review-card blockquote {
+  flex: 1;
+  margin: 0;
+}
+.review-card blockquote p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.review-avatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(45, 212, 167, 0.4);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.review-author strong {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.review-author > div > span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.review-note {
+  margin-top: 14px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  opacity: 0.75;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: #070c0b;
@@ -1469,7 +1558,7 @@ textarea {
   margin-top: 22px;
   padding: 11px 20px;
   background: var(--accent);
-  color: var(--accent-ink);
+  color: #000 !important;
   font-size: 0.82rem;
   font-weight: 800;
   border-radius: 8px;
@@ -1493,6 +1582,190 @@ textarea {
   color: var(--text-muted);
 }
 
+/* Particle canvas over the hero photo, under the overlay */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Animations ---------- */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 167, 0.35); }
+  50% { box-shadow: 0 0 0 10px rgba(45, 212, 167, 0); }
+}
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-12deg); }
+  100% { transform: translateX(260%) skewX(-12deg); }
+}
+@keyframes orbDriftA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, -40px) scale(1.08); }
+  66% { transform: translate(-30px, 30px) scale(0.96); }
+}
+@keyframes orbDriftB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-50px, 40px) scale(1.05); }
+  66% { transform: translate(40px, -20px) scale(0.94); }
+}
+
+/* Ambient glow orbs fixed behind the whole page — very subtle depth */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -3;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+}
+body::before {
+  top: -140px;
+  right: -120px;
+  background: rgba(45, 212, 167, 0.22);
+  animation: orbDriftA 22s ease-in-out infinite;
+}
+body::after {
+  bottom: -160px;
+  left: -140px;
+  background: rgba(245, 185, 74, 0.16);
+  animation: orbDriftB 26s ease-in-out infinite;
+}
+
+/* Inner-page hero accent shape gently drifts too */
+.page-hero::after {
+  animation: floatSlow 10s ease-in-out infinite;
+}
+
+/* Footer top edge gets a slow animated gradient line */
+.site-footer {
+  position: relative;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--amber), transparent);
+  background-size: 200% 100%;
+  animation: shimmerSweepLine 9s linear infinite;
+  opacity: 0.55;
+}
+@keyframes shimmerSweepLine {
+  0% { background-position: 0% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Hero entrance — staggers the headline elements in */
+.hero-content > * {
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+}
+.hero-content > *:nth-child(1) { animation-delay: 0.15s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.3s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.45s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.6s; }
+
+/* Gentle drift on the hero accent shapes */
+.hero-angle {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+.hero-angle--right {
+  animation-delay: 4.5s;
+}
+
+/* Primary CTA gets a soft attention pulse once the page settles */
+.hero-actions .btn-primary {
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 0.9, 0.3, 1) forwards,
+    pulseGlow 2.8s ease-in-out 1.6s 2;
+}
+
+/* Icon chips pop subtly when their card is hovered */
+.feature-card:hover .icon-chip,
+.service-card:hover .icon-chip {
+  transform: scale(1.08);
+  transition: transform 0.25s ease;
+}
+.icon-chip {
+  transition: transform 0.25s ease;
+}
+
+/* Light sweep across the CTA band heading area */
+.cta-band .container {
+  position: relative;
+}
+.cta-band .container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 120px;
+  background: linear-gradient(90deg, transparent, rgba(238, 244, 242, 0.06), transparent);
+  animation: shimmerSweep 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Review stars twinkle-in when the card scrolls into view */
+.review-card.is-visible .review-stars svg {
+  animation: heroFadeUp 0.4s ease backwards;
+}
+.review-card.is-visible .review-stars svg:nth-child(1) { animation-delay: 0.05s; }
+.review-card.is-visible .review-stars svg:nth-child(2) { animation-delay: 0.12s; }
+.review-card.is-visible .review-stars svg:nth-child(3) { animation-delay: 0.19s; }
+.review-card.is-visible .review-stars svg:nth-child(4) { animation-delay: 0.26s; }
+.review-card.is-visible .review-stars svg:nth-child(5) { animation-delay: 0.33s; }
+
+/* Typed-word caret (homepage hero) */
+.typed-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-left: 6px;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  animation: caretBlink 0.85s steps(2, start) infinite;
+}
+@keyframes caretBlink {
+  50% { opacity: 0; }
+}
+
+/* Animated gradient shine on the highlighted hero word */
+.hero h1 .hl {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--amber) 50%, var(--accent) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hlShine 5s linear infinite;
+}
+@keyframes hlShine {
+  0% { background-position: 0% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .hl {
+    animation: none;
+    color: var(--accent);
+    background: none;
+  }
+  .typed-caret {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* ---------- Reveal animation ---------- */
 .reveal {
   opacity: 0;
@@ -1506,11 +1779,10 @@ textarea {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
-  .feature-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .feature-grid,
   .services-grid,
-  .portfolio-grid {
+  .portfolio-grid,
+  .reviews-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .process-grid {
@@ -1559,7 +1831,8 @@ textarea {
   .portfolio-grid,
   .process-grid,
   .offer-grid,
-  .form-grid {
+  .form-grid,
+  .reviews-grid {
     grid-template-columns: 1fr;
   }
   .footer-grid {
@@ -1590,6 +1863,9 @@ textarea {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .hero-bg img {
+    animation: none;
   }
   *,
   *::before,

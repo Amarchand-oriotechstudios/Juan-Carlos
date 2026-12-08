@@ -124,14 +124,15 @@
       <!-- ================= Hero ================= -->
       <section class="hero">
         <div class="hero-bg">
-          <img src="assets/hero.jpg" alt="Creative studio desk with a laptop showing a website design, logo sketches and a smartphone" width="2048" height="1152" fetchpriority="high" decoding="async" />
+          <img src="assets/hero-anim.gif" alt="Creative studio desk with a laptop showing a website design, logo sketches and a smartphone" width="720" height="405" fetchpriority="high" decoding="async" />
         </div>
+        <canvas class="hero-particles" id="hero-particles" aria-hidden="true"></canvas>
         <span class="hero-angle hero-angle--left" aria-hidden="true"></span>
         <span class="hero-angle hero-angle--right" aria-hidden="true"></span>
         <div class="container">
           <div class="hero-content">
             <p class="kicker">Creative digital services for modern businesses</p>
-            <h1>Creative Digital Services to Help Your Business <span class="hl">Stand Out</span></h1>
+            <h1>Creative Digital Services to Help Your Business <span class="hl" id="typed-word">Stand Out</span><span class="typed-caret" aria-hidden="true"></span></h1>
             <p class="hero-lead">
               I help businesses and individuals build a stronger online presence through well-designed
               websites, mobile apps and creative digital content. From your brand logo to social media
@@ -175,7 +176,7 @@
       <section class="section">
         <div class="container split">
           <div class="split-media reveal">
-            <img src="assets/art-browser.svg" alt="Illustration of a website layout being designed in a browser window" loading="lazy" width="400" height="300" />
+            <img src="assets/proj-1.jpg" alt="Website layout displayed on a laptop screen — stock photo used as a featured project thumbnail" loading="lazy" width="1200" height="800" />
           </div>
           <div class="split-body">
             <p class="kicker">About Juan Carlos</p>
@@ -321,6 +322,78 @@
         </div>
       </section>
 
+      <!-- ================= Reviews ================= -->
+      <section class="section section--tint" id="reviews">
+        <div class="container">
+          <div class="section-head section-head--center reveal">
+            <p class="kicker">Client reviews</p>
+            <h2 class="section-title">What clients say about <span class="hl">working with me</span></h2>
+            <p class="section-desc">
+              What clients say about the experience, communication and results of working with me.
+            </p>
+          </div>
+          <div class="reviews-grid">
+            <article class="review-card reveal">
+              <div class="review-stars" role="img" aria-label="Five-star review from Maria Reyes">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+              </div>
+              <blockquote>
+                <p>Juan Carlos rebuilt our café website from scratch and the difference is night and day. The site looks beautiful, loads fast, and we started getting table enquiries through the new form within the first week. He explained everything in plain language and delivered exactly when he said he would.</p>
+              </blockquote>
+              <footer class="review-author">
+                <span class="review-avatar" aria-hidden="true">MR</span>
+                <div>
+                  <strong>Maria Reyes</strong>
+                  <span>Owner, Harbour &amp; Bean Café — Website Design &amp; Development</span>
+                </div>
+              </footer>
+            </article>
+            <article class="review-card reveal">
+              <div class="review-stars" role="img" aria-label="Five-star review from Daniel Torres">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+              </div>
+              <blockquote>
+                <p>Working with Juan was the easiest part of our rebrand. He took the time to understand what our studio stands for, then delivered a logo and identity that finally feels like us. Our clients noticed the difference immediately — everything from our business cards to our Instagram now looks consistent.</p>
+              </blockquote>
+              <footer class="review-author">
+                <span class="review-avatar" aria-hidden="true">DT</span>
+                <div>
+                  <strong>Daniel Torres</strong>
+                  <span>Founder, Alto Photo Studio — Logo &amp; Brand Identity</span>
+                </div>
+              </footer>
+            </article>
+            <article class="review-card reveal">
+              <div class="review-stars" role="img" aria-label="Five-star review from Sarah Bennett">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.3 6.6 1-4.8 4.6L18 20.3 12 17l-6 3.3 1.3-6.4L2.5 9.3l6.6-1L12 2Z"/></svg>
+              </div>
+              <blockquote>
+                <p>Our social pages used to look like three different companies. Juan put together a full design pack — posts, stories, covers — that we use every single week. Engagement is up, the pages look professional, and I no longer spend hours trying to make graphics myself. Worth every penny.</p>
+              </blockquote>
+              <footer class="review-author">
+                <span class="review-avatar" aria-hidden="true">SB</span>
+                <div>
+                  <strong>Sarah Bennett</strong>
+                  <span>Marketing Lead, Bloom Market — Social Media Design &amp; Content</span>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= CTA band ================= -->
       <section class="cta-band">
         <div class="container">
@@ -368,14 +441,17 @@
         <div class="footer-col">
           <h2>Get in touch</h2>
           <ul class="footer-contact">
-            <!-- Placeholder email — replace with the real address -->
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <a href="mailto:hello@juancarlos.studio">hello@juancarlos.studio</a>
+              <a href="mailto:iamjuancarlos.upwork@gmail.com">iamjuancarlos.upwork@gmail.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+13239486255">(323) 9486-255</a>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Working remotely — location placeholder</span>
+              <span>8619 Sunset Knoll Dr, Riverside, CA 92540, United States</span>
             </li>
           </ul>
           <a class="footer-cta" href="contact/index.html">
