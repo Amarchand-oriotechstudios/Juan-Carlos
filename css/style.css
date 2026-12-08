@@ -1412,6 +1412,117 @@ textarea {
   font-size: 1.02rem;
 }
 
+/* ---------- Carousel (portfolio featured slider) ---------- */
+.carousel {
+  position: relative;
+  max-width: 860px;
+  margin-inline: auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  touch-action: pan-y;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.carousel-slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+}
+.carousel-slide img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+.carousel-slide figcaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 44px 26px 22px;
+  background: linear-gradient(180deg, transparent, rgba(6, 12, 10, 0.92) 60%);
+}
+.carousel-slide figcaption h3 {
+  margin-top: 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.carousel-slide figcaption p {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(10, 15, 14, 0.82);
+  border: 1px solid var(--border-strong);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.carousel-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.carousel-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.carousel-prev { left: 14px; }
+.carousel-next { right: 14px; }
+.carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(238, 244, 242, 0.35);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.carousel-dot.is-active {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+/* Staggered reveal: children of grids/cards appear one after another */
+.services-grid > .reveal:nth-child(2),
+.process-grid > .reveal:nth-child(2),
+.feature-grid > .reveal:nth-child(2),
+.reviews-grid > .reveal:nth-child(2),
+.offer-grid > .reveal:nth-child(2),
+.portfolio-grid > .reveal:nth-child(2) { transition-delay: 0.08s; }
+.services-grid > .reveal:nth-child(3),
+.process-grid > .reveal:nth-child(3),
+.feature-grid > .reveal:nth-child(3),
+.reviews-grid > .reveal:nth-child(3),
+.offer-grid > .reveal:nth-child(3),
+.portfolio-grid > .reveal:nth-child(3) { transition-delay: 0.16s; }
+.services-grid > .reveal:nth-child(4),
+.process-grid > .reveal:nth-child(4),
+.feature-grid > .reveal:nth-child(4),
+.offer-grid > .reveal:nth-child(4),
+.portfolio-grid > .reveal:nth-child(4) { transition-delay: 0.24s; }
+.services-grid > .reveal:nth-child(5),
+.process-grid > .reveal:nth-child(5),
+.offer-grid > .reveal:nth-child(5),
+.portfolio-grid > .reveal:nth-child(5) { transition-delay: 0.32s; }
+.services-grid > .reveal:nth-child(6),
+.offer-grid > .reveal:nth-child(6),
+.portfolio-grid > .reveal:nth-child(6) { transition-delay: 0.4s; }
+
 /* ---------- Reviews ---------- */
 .reviews-grid {
   display: grid;
@@ -1581,6 +1692,15 @@ textarea {
   font-size: 0.78rem;
   color: var(--text-muted);
 }
+
+/* Inner-page hero entrance — breadcrumbs, heading, lead, buttons fade up in sequence */
+.page-hero .container > * {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 0.9, 0.3, 1) backwards;
+}
+.page-hero .container > *:nth-child(1) { animation-delay: 0.1s; }
+.page-hero .container > *:nth-child(2) { animation-delay: 0.22s; }
+.page-hero .container > *:nth-child(3) { animation-delay: 0.34s; }
+.page-hero .container > *:nth-child(4) { animation-delay: 0.46s; }
 
 /* Particle canvas over the hero photo, under the overlay */
 .hero-particles {

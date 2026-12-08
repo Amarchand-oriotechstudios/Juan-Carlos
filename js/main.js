@@ -202,6 +202,59 @@
     requestAnimationFrame(drawParticles);
   }
 
+  /* ---------- Featured carousel (portfolio page) ---------- */
+  var carousel = document.querySelector("[data-carousel]");
+  if (carousel) {
+    var track = carousel.querySelector(".carousel-track");
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-slide"));
+    var dots = Array.prototype.slice.call(carousel.querySelectorAll(".carousel-dot"));
+    var prevBtn = carousel.querySelector(".carousel-prev");
+    var nextBtn = carousel.querySelector(".carousel-next");
+    var index = 0;
+
+    function goTo(i) {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = "translateX(-" + index * 100 + "%)";
+      slides.forEach(function (s, n) { s.classList.toggle("is-active", n === index); });
+      dots.forEach(function (d, n) {
+        d.classList.toggle("is-active", n === index);
+        d.setAttribute("aria-selected", n === index ? "true" : "false");
+      });
+    }
+
+    prevBtn.addEventListener("click", function () { goTo(index - 1); });
+    nextBtn.addEventListener("click", function () { goTo(index + 1); });
+    dots.forEach(function (d, n) { d.addEventListener("click", function () { goTo(n); }); });
+
+    /* Keyboard support on the carousel itself */
+    carousel.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1); }
+    });
+
+    /* Touch / drag swipe */
+    var startX = null;
+    carousel.addEventListener("pointerdown", function (e) {
+      startX = e.clientX;
+    });
+    carousel.addEventListener("pointerup", function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 45) goTo(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+    carousel.addEventListener("pointercancel", function () { startX = null; });
+
+    /* Gentle auto-advance, paused on hover/focus and for reduced motion */
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var auto = setInterval(function () { goTo(index + 1); }, 6000);
+      function stopAuto() { clearInterval(auto); }
+      carousel.addEventListener("pointerenter", stopAuto);
+      carousel.addEventListener("focusin", stopAuto);
+      carousel.addEventListener("pointerdown", stopAuto, { once: true });
+    }
+  }
+
   /* ---------- Portfolio filtering ---------- */
   var filterBar = document.querySelector(".filter-bar");
   var projectGrid = document.querySelector(".portfolio-grid");
