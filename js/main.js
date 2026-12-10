@@ -386,35 +386,62 @@
       if (!validate()) return;
       submitted = true;
       var btn = form.querySelector('button[type="submit"]');
+      var errBox = document.getElementById("form-error");
+      if (errBox) { errBox.hidden = true; errBox.textContent = ""; }
       btn.disabled = true;
       btn.textContent = "Sending…";
 
-      /* Integration point: POST the form values to an email service
-         (Formspree / EmailJS / custom API) here. No backend is connected
-         yet, so we show the local success state with a mailto fallback. */
       var name = form.elements.name.value.trim();
-      var subject = encodeURIComponent(
-        "Project enquiry — " + (form.elements.service.value || "General")
-      );
-      var body = encodeURIComponent(
-        "Name: " + name + "\n" +
-        "Email: " + form.elements.email.value.trim() + "\n" +
-        "Service: " + (form.elements.service.value || "Not specified") + "\n" +
-        "Budget: " + (form.elements.budget.value || "Not specified") + "\n" +
-        "Timeline: " + (form.elements.timeline.value || "Not specified") + "\n\n" +
-        "Project details:\n" + form.elements.details.value.trim()
-      );
-      var mailto = "mailto:iamjuancarlos.upwork@gmail.com?subject=" + subject + "&body=" + body;
+      var phoneEl = form.elements.phone;
+      var subjectEl = form.elements.subject;
+      var now = new Date();
+      var payload = {
+        _subject: "New Website Contact Inquiry" + (subjectEl && subjectEl.value.trim() ? " — " + subjectEl.value.trim() : ""),
+        _template: "table",
+        _captcha: "false",
+        "Full Name": name,
+        "Email Address": form.elements.email.value.trim(),
+        "Phone Number": phoneEl && phoneEl.value.trim() ? phoneEl.value.trim() : "Not provided",
+        "Subject": subjectEl && subjectEl.value.trim() ? subjectEl.value.trim() : "Not provided",
+        "Service of Interest": form.elements.service.value || "Not specified",
+        "Message": form.elements.details.value.trim(),
+        "Estimated Budget": form.elements.budget.value || "Prefer not to say",
+        "Preferred Timeline": form.elements.timeline.value || "Flexible",
+        "Submitted": now.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) +
+          " at " + now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
+      };
 
-      setTimeout(function () {
-        form.hidden = true;
-        if (successPanel) {
-          successPanel.hidden = false;
-          successPanel.querySelector("[data-success-name]").textContent = name.split(" ")[0];
-          successPanel.querySelector("[data-success-mailto]").href = mailto;
-          successPanel.focus();
+      function showError(msg) {
+        submitted = false;
+        btn.disabled = false;
+        btn.textContent = "Send Enquiry";
+        if (errBox) {
+          errBox.textContent = msg;
+          errBox.hidden = false;
+          errBox.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-      }, 500);
+      }
+
+      fetch("https://formsubmit.co/ajax/iamjuancarlos.upwork@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function () {
+          form.hidden = true;
+          if (successPanel) {
+            successPanel.hidden = false;
+            successPanel.querySelector("[data-success-name]").textContent = name.split(" ")[0];
+            successPanel.focus();
+          }
+        })
+        .catch(function () {
+          showError("Sorry, your message could not be sent right now. Please try again in a moment, or email iamjuancarlos.upwork@gmail.com directly.");
+        });
     });
 
     var resetBtn = document.querySelector("[data-form-reset]");
